@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek Kumar | Software Developer Portfolio</title>
+<meta name="description" content="Portfolio of Vivek Kumar, B.Tech CSE (AI-ML) student and aspiring software developer skilled in C++, Python, React and Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;   /* text left, image right */
+  align-items: center;
+  gap: 48px; 
+}
+
+.hero-text h1 span {
+  display: block;                        /* Vivek / Kumar on separate lines */
+} 
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;} 
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;}
+
+.hero-image img {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 24px;                   /* use 50% for a circle */
+  border: 4px solid #ffcf40;             /* matches your yellow accent */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);} 
+
+/* Tablet and mobile: stack, image below text */
+ @media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-image img {
+    max-width: 280px;
+  }
+}
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#0f1b2d; --muted:#4a5a70;
+  --line:#cfd8e3; --accent:#2b4eff; --accent-ink:#ffffff; --mark:#ffc93c;
+  --display:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1422; --surface:#142036; --ink:#eaf0f8; --muted:#9db0c8;
+    --line:#26354f; --accent:#7f98ff; --accent-ink:#0c1422; --mark:#ffc93c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1422; --surface:#142036; --ink:#eaf0f8; --muted:#9db0c8;
+  --line:#26354f; --accent:#7f98ff; --accent-ink:#0c1422; --mark:#ffc93c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;font-size:1.05rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.7rem 0}
+.logo{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:1.1rem;list-style:none;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:4.5rem 0 3.5rem}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,11vw,7.5rem);line-height:.95;letter-spacing:-.03em}
+.hero h1 span{display:block;background:linear-gradient(transparent 62%,var(--mark) 62% 92%,transparent 92%);width:fit-content}
+.role{font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,3vw,1.7rem);margin-top:1.6rem}
+.hero p.lead{max-width:40rem;color:var(--muted);margin-top:1rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+
+/* Sections: label column + content column */
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:12rem 1fr;gap:2rem}
+h2{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.2}
+.entry{padding-bottom:1.6rem;margin-bottom:1.6rem;border-bottom:1px dashed var(--line)}
+.entry:last-child{border:0;margin:0;padding:0}
+.entry h3{font-family:var(--display);font-weight:500;font-size:1.25rem}
+.meta{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.2rem .65rem;font-size:.9rem}
+dl.skills dt{font-weight:600;margin-top:1.2rem}
+dl.skills dt:first-child{margin-top:0}
+ul.plain{margin:.6rem 0 0 1.1rem}
+ul.plain li{margin-bottom:.3rem}
+.edu{width:100%;border-collapse:collapse}
+.edu th,.edu td{text-align:left;padding:.7rem .5rem;border-bottom:1px solid var(--line);font-size:.98rem;vertical-align:top}
+.edu th{font-weight:600;color:var(--muted);font-size:.88rem}
+.tbl{overflow-x:auto}
+
+/* Contact */
+form{display:grid;gap:1rem;max-width:34rem}
+label{font-weight:600;font-size:.95rem;display:grid;gap:.3rem}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;width:100%}
+textarea{min-height:8rem;resize:vertical}
+.links{list-style:none;margin-bottom:1.5rem}
+.links li{margin-bottom:.35rem}
+footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--muted);font-size:.9rem}
+
+/* One page-load moment: the name settles in */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 span:nth-child(2){animation-delay:.12s}
+  .btn{transition:transform .15s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media (max-width:720px){
+  .grid{grid-template-columns:1fr;gap:1rem}
+  .hero{padding-top:3rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Vivek Kumar</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</header>
+
+<main id="top"> 
+<div class="wrap hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1><span>Vivek</span><span>Kumar</span></h1>
+      <p class="role">Aspiring Software Developer | AI & ML Enthusiast </p>
+      <p class="lead">
+       B.Tech CSE (AI-ML) student at JECRC University, passionate about building scalable web applications 
+       and solving complex problems through C++, JavaScript and modern technologies.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my project</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="vivek_image.png" alt="Vivek Kumar">
+    </div>
+  </div>
+</div>
+
+  <section id="about"><div class="wrap grid">
+    <h2>About</h2>
+    <div>
+      <p>I enjoy turning a problem into clean, working code. My base is Data Structures and Algorithms in C++, and I extend it into full-stack web development and machine learning with Python.</p>
+      <p style="margin-top:1rem">I placed 19th among 300+ teams at the Smart India Hackathon 2025, working with a multidisciplinary team. Away from the screen, I read books and play cricket.</p>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap grid">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd><ul class="chips"><li>C++</li><li>Python (basic)</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd>
+      <dt>Core computer science</dt>
+      <dd><ul class="chips"><li>Data Structures &amp; Algorithms</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li><li>Computer Networks</li></ul></dd>
+      <dt>Frontend and backend</dt>
+      <dd><ul class="chips"><li>React.js</li><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>REST APIs</li></ul></dd>
+      <dt>Cloud and platforms</dt>
+      <dd><ul class="chips"><li>AWS</li><li>Azure</li><li>Firebase</li><li>MongoDB Atlas</li></ul></dd>
+      <dt>Tools</dt>
+      <dd><ul class="chips"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Linux CLI</li><li>Shell scripting basics</li></ul></dd>
+      <dt>Working style</dt>
+      <dd><ul class="chips"><li>Diligent</li><li>Adaptable</li><li>Multitasking</li><li>Self-motivated</li><li>Reliable</li></ul></dd>
+    </dl>
+  </div></section>
+
+  <section id="projects"><div class="wrap grid">
+    <h2>Projects</h2>
+    <div>
+      <article class="entry">
+        <h3>AB Gym: premium fitness website</h3>
+        <p class="meta">Aug 2025 – Sept 2025</p>
+        <p style="margin-top:.5rem">A responsive gym website with an animated header, reusable components, smooth animations, SEO optimization and a scalable architecture.</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>Express.js</li><li>MySQL</li></ul>
+        <!-- Add your repo link: <p><a href="https://github.com/YOUR-USERNAME/ab-gym">View on GitHub</a></p> -->
+      </article>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap grid">
+    <h2>Experience</h2>
+    <div>
+      <article class="entry">
+        <h3>Programming Intern, CodSoft (Remote)</h3>
+        <p class="meta">July 2024 – Aug 2024</p>
+        <ul class="plain">
+          <li>Applied C++ to strengthen object-oriented design, algorithmic thinking and debugging.</li>
+          <li>Improved code quality through debugging, optimization and clean coding practices.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Smart India Hackathon 2025</h3>
+        <p class="meta">National-level challenge</p>
+        <ul class="plain">
+          <li>Ranked 19th among 300+ participating teams.</li>
+          <li>Built an innovative solution with a multidisciplinary team under competition deadlines.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Certifications</h3>
+        <ul class="plain">
+          <li>Machine Learning with Python, IBM (May 2026)</li>
+          <li>Statistics 101, IBM (May 2025)</li>
+          <li>Introduction to Python, IBM (June 2024)</li>
+        </ul>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="education"><div class="wrap grid">
+    <h2>Education</h2>
+    <div class="tbl">
+      <table class="edu">
+        <thead><tr><th scope="col">Course</th><th scope="col">Institution</th><th scope="col">Result</th><th scope="col">Year</th></tr></thead>
+        <tbody>
+          <tr><td>B.Tech CSE (AI-ML)</td><td>JECRC University, Jaipur</td><td>9.25 CGPA</td><td>2023 – 2027 (ongoing)</td></tr>
+          <tr><td>12th</td><td>Bihar School Examination Board</td><td>74%</td><td>2023</td></tr>
+          <tr><td>10th</td><td>CMJ Institute of Education, Bankat, Motihari</td><td>79%</td><td>2021</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap grid">
+    <h2>Contact</h2>
+    <div>
+      <ul class="links">
+        <li>Email: <a href="mailto:vivek00328@gmail.com">vivek00328@gmail.com</a></li>
+        <li>Phone: <a href="tel:+917388985824">+91 7388985824</a></li>
+        <!-- Replace # with your LinkedIn profile URL -->
+       <li>LinkedIn: <a href="https://www.linkedin.com/in/vivek-kumar-3aa437288" target="_blank" rel="noopener noreferrer">linkedin.com/in/vivek-kumar-3aa437288</a></li>
+      </ul>
+      <form id="contact-form">
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Your email <input type="email" name="email" required autocomplete="email"></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send by email</button>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="year">2026</span> Vivek Kumar</div></footer>
+
+<script>
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Theme toggle (saved in this browser only)
+(function(){
+  var root = document.documentElement, btn = document.getElementById("theme");
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch(e){}
+  btn.addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch(e){}
+  });
+})();
+
+// Contact form opens the visitor's email app with the message filled in
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target;
+  var body = f.message.value + "\n\nFrom: " + f.name.value + " (" + f.email.value + ")";
+  location.href = "mailto:vivek00328@gmail.com?subject=" +
+    encodeURIComponent("Portfolio message from " + f.name.value) +
+    "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
